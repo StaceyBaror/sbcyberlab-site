@@ -3,20 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Why most teams lose the incident before it starts | SB Cyber Lab</title>
+    <title>Why teams lose the incident before it starts | SB Cyber Lab</title>
 
     <meta
       name="description"
-      content="Most incident failures are decided before the alert: missing logs, unclear ownership, and no decision discipline. Here’s how leaders and lean teams fix it."
+      content="Many incident failures begin before the alert: missing logs, unclear ownership, and no decision discipline. Here’s how leaders and lean teams fix it."
     />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://sbcyberlab.com/insights/lose-before-start.html" />
 
     <meta property="og:site_name" content="SB Cyber Lab" />
-    <meta property="og:title" content="Why most teams lose the incident before it starts" />
+    <meta property="og:title" content="Why teams lose the incident before it starts" />
     <meta
       property="og:description"
-      content="Most incident failures are decided before the alert: missing logs, unclear ownership, and no decision discipline. Here’s how to fix it."
+      content="Many incident failures begin before the alert: missing logs, unclear ownership, and no decision discipline. Here’s how to fix it."
     />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://sbcyberlab.com/insights/lose-before-start.html" />
@@ -26,7 +26,7 @@
     <link rel="icon" type="image/png" href="/assets/favicon-32.png" />
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
 
-    <link rel="stylesheet" href="/styles.css?v=4" />
+    <link rel="stylesheet" href="/styles.css?v=5" />
   </head>
 
   <body>
@@ -53,7 +53,6 @@
           <ul id="nav-menu" class="nav-menu">
             <li><a href="/insights.html" aria-current="page">Insights</a></li>
             <li><a href="/playbooks/">Playbooks</a></li>
-            <li><a href="/#services">Services</a></li>
             <li><a href="/#about">About</a></li>
             <li><a class="btn btn-small" href="/#contact">Contact</a></li>
           </ul>
@@ -66,17 +65,17 @@
         <div class="container hero-inner">
           <div class="hero-copy">
             <p class="eyebrow">Insight</p>
-            <h1>Why most teams lose the incident before it starts</h1>
+            <h1>Why teams lose the incident before it starts</h1>
+            <p class="muted">By Dr. Stacey Baror &nbsp;•&nbsp; Updated December 25, 2026</p>
 
             <p class="lead">
-              Most incident “failures” are decided before the first alert: missing telemetry, unclear ownership, and no decision discipline.
-              When pressure hits, teams move fast—and erase the story they need to prove what happened.
+              Many incident failures begin before the first alert, with missing logs, unclear ownership, and no record of decisions.
+              Under pressure, teams move fast and can erase the evidence that shows what happened.
             </p>
 
             <div class="hero-cta">
-              <a class="btn" href="/playbooks/dfir-playbook.html">Open DFIR first 60 minutes</a>
-              <a class="btn btn-ghost" href="/playbooks/logging.html">Minimum viable logging</a>
-              <a class="btn btn-ghost" href="/insights.html">Back to insights</a>
+              <a class="btn" href="/playbooks/dfir-playbook.html">First 60 minutes</a>
+              <a class="btn btn-ghost" href="/insights/lose-before-start-full.html">Read the full breakdown</a>
             </div>
 
             <ul class="trust" aria-label="What this delivers">
@@ -88,12 +87,12 @@
           </div>
 
           <div class="hero-card" role="region" aria-label="At a glance">
-            <h2 class="card-title">Executive summary</h2>
+            <h2 class="card-title">Short version</h2>
             <ul class="checklist">
-              <li>Incidents are lost in preparation, not response.</li>
-              <li>Preserve first, then contain—every time.</li>
+              <li>Good response starts with preparation.</li>
+              <li>If damage is spreading, isolate now. Otherwise, preserve first, then contain.</li>
               <li>Own the first hour with roles + a decision log.</li>
-              <li>Fix logging baselines before you need them.</li>
+              <li>Fix your logging before you need it.</li>
             </ul>
             <p class="note">Built for lean teams under pressure.</p>
           </div>
@@ -105,8 +104,8 @@
       <section class="section">
         <div class="container">
           <div class="section-head">
-            <h2>The real reason teams “lose”</h2>
-            <p>Not because attackers are always brilliant—because teams enter the first hour blind and uncoordinated.</p>
+            <h2>Why teams struggle</h2>
+            <p>Three gaps can leave a team without answers in the first hour.</p>
           </div>
 
           <div class="insights-grid">
@@ -114,17 +113,17 @@
               <p class="kicker">Failure mode</p>
               <h3>No usable timeline</h3>
               <p class="muted">
-                If you can’t reconstruct who did what, from where, and with what access, your investigation becomes guesswork.
+                If you can’t reconstruct who did what, when, from where, and with what access, your investigation becomes guesswork.
                 Guesswork turns into wasted time, bad decisions, and messy recovery.
               </p>
             </article>
 
             <article class="insight-card">
               <p class="kicker">Failure mode</p>
-              <h3>Containment destroys evidence</h3>
+              <h3>Uncontrolled containment</h3>
               <p class="muted">
-                “Fix everything now” feels productive, but it often wipes the very artifacts you need: sessions, logs, mailbox rules, endpoint traces,
-                and administrative change history.
+                Containment is essential, and sometimes it cannot wait. But “fix everything now,” without a plan or a record, can wipe the sessions, logs, mailbox
+                rules, and device traces you need.
               </p>
             </article>
 
@@ -132,43 +131,44 @@
               <p class="kicker">Failure mode</p>
               <h3>No command structure</h3>
               <p class="muted">
-                Without a named Incident Lead, an Ops Lead, and a decision log, work becomes parallel chaos.
-                Chaos creates contradictory actions and breaks accountability.
+                Without a named Incident Lead, an Ops Lead, and a decision log, people act separately.
+                Their actions can conflict, and no one can explain them later.
               </p>
             </article>
           </div>
 
           <div class="section-head compact">
-            <h2>What winning looks like</h2>
+            <h2>What good looks like</h2>
             <p>It’s not “perfect security.” It’s controlled execution under pressure.</p>
           </div>
 
           <div class="insights-grid single">
             <article class="insight-card">
               <p class="kicker">Principle</p>
-              <h3>Preserve first, then contain</h3>
+              <h3>Stop active damage, then protect the evidence</h3>
               <p class="muted">
-                The first hour is about protecting the story: evidence, timestamps, access, and decisions.
-                Containment happens—but it must be deliberate and recorded.
+                If damage is spreading, such as active ransomware, disconnect affected systems from the network now, and do not power them off by default.
+                Otherwise, preserve first, then contain. Record both.
               </p>
 
               <ul class="bullets">
-                <li><strong>Assign owners:</strong> Incident Lead + Ops Lead (minimum).</li>
+                <li><strong>Assign owners:</strong> Incident Lead + Ops Lead (minimum), and name someone to look after the evidence.</li>
                 <li><strong>Start a Decision Log:</strong> time, action, approver, reason, expected impact.</li>
-                <li><strong>Export high-signal telemetry:</strong> identity, admin/audit, email, endpoint detections.</li>
+                <li><strong>Export high-signal telemetry:</strong> identity, admin/audit, email, endpoint, internet-facing systems.</li>
+                <li><strong>Record each item:</strong> its hash (such as SHA-256), who collected it, when, from where, and how.</li>
                 <li><strong>Contain safely:</strong> isolate, revoke sessions/tokens, remove malicious rules—capture before change.</li>
               </ul>
 
               <p class="muted">
                 If you want the step-by-step sequence, use:
-                <a class="link-strong" href="/playbooks/dfir-playbook.html">DFIR first 60 minutes →</a>
+                <a class="link-strong" href="/playbooks/dfir-playbook.html">First 60 minutes →</a>
               </p>
             </article>
           </div>
 
           <div class="section-head compact">
             <h2>The baseline you need before the incident</h2>
-            <p>Most teams don’t need more tools. They need a defensible logging baseline with ownership.</p>
+            <p>More tools won’t help if no one owns the logs or keeps them safe.</p>
           </div>
 
           <div class="insights-grid single">
@@ -179,10 +179,11 @@
                 Start with the telemetry that answers real questions during incidents—then centralize it with retention, access control, and integrity.
               </p>
               <ul class="bullets">
-                <li>Identity/auth events (sign-ins, MFA changes, risky sign-ins)</li>
+                <li>Identity/auth events (sign-ins, multi-factor authentication changes, risky sign-ins)</li>
                 <li>Admin/audit events (role changes, policy edits, logging changes)</li>
                 <li>Email behavior (forwarding rules, mailbox access, delegation)</li>
-                <li>Endpoint security detections (EDR alerts, suspicious processes)</li>
+                <li>Endpoint security detections (malware alerts, suspicious processes)</li>
+                <li>Internet-facing systems (remote access sign-ins, firewall changes)</li>
               </ul>
               <p class="muted">
                 Start here:
@@ -192,8 +193,8 @@
           </div>
 
           <div class="section-head compact">
-            <h2>Executive checklist</h2>
-            <p>Use this to avoid chaos in the first hour.</p>
+            <h2>Leader’s checklist</h2>
+            <p>Ask these in the first hour.</p>
           </div>
 
           <div class="insights-grid single">
@@ -201,19 +202,27 @@
               <p class="kicker">Checklist</p>
               <h3>First-hour control questions</h3>
               <ul class="bullets">
-                <li>Who is the Incident Lead and Ops Lead?</li>
+                <li>Is damage still spreading, and have we isolated what is affected?</li>
+                <li>Who are the Incident Lead, the Ops Lead, and the evidence owner?</li>
                 <li>Do we have a decision log running (with approvals)?</li>
                 <li>What do we know, what don’t we know, and what’s the next evidence to collect?</li>
                 <li>Have we preserved high-signal logs before major changes?</li>
-                <li>Are comms controlled (one internal channel + one executive update thread)?</li>
+                <li>Have we contacted our lawyer and cyber insurer?</li>
+                <li>Are we communicating outside the affected systems, in one team channel and one leadership thread?</li>
               </ul>
 
               <p class="muted">
-                Need help operationalizing this in your environment?
-                <a class="link-strong" href="/#contact">Request implementation support →</a>
+                Next:
+                <a class="link-strong" href="/insights/incident-ownership.html">Incident ownership: roles and a decision rights template →</a>
               </p>
             </article>
           </div>
+
+          <p class="muted" style="margin-top: 14px;">
+            This article gives the author’s professional view. It is general educational information, not legal or professional advice. The isolation advice draws
+            on <a class="link-strong" href="https://www.cisa.gov/stopransomware/ive-been-hit-ransomware">CISA’s Ransomware Response Checklist</a>. See the
+            <a class="link-strong" href="/terms.html">Terms</a>.
+          </p>
 
           <div class="inline-actions">
             <a class="btn btn-ghost btn-small" href="/insights.html">Back to insights</a>
@@ -226,7 +235,7 @@
 
     <footer class="footer">
       <div class="container footer-inner">
-        <p>© <span id="year"></span> SB Cyber Lab. All rights reserved.</p>
+        <p>© <span id="year"></span> SB Cyber Lab, part of <a class="link-strong" href="https://somelegroup.com/">Somele Group</a>. All rights reserved.</p>
         <p class="muted">
           <a href="/">Home</a>
           &nbsp;•&nbsp;
