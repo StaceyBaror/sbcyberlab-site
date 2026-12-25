@@ -3,183 +3,255 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-    <title>Incident Ownership: Name the IC and Decision Rights | SB Cyber Lab</title>
+    <title>Incident Ownership: Name the Incident Commander and Decision Rights | SB Cyber Lab</title>
 
     <meta
       name="description"
-      content="Minimum viable incident ownership: Incident Commander, decision rights, evidence owner, and single source of truth—so teams act fast without chaos."
+      content="Minimum viable incident ownership: an Incident Commander, written decision rights, an evidence owner, and a single source of truth, so teams can act fast without chaos."
     />
     <meta name="robots" content="index,follow" />
-    <link
-      rel="canonical"
-      href="https://sbcyberlab.com/insights/incident-ownership.html"
-    />
+    <link rel="canonical" href="https://sbcyberlab.com/insights/incident-ownership.html" />
 
-    <!-- Open Graph -->
     <meta property="og:site_name" content="SB Cyber Lab" />
-    <meta
-      property="og:title"
-      content="Incident Ownership: Name the IC and Decision Rights"
-    />
+    <meta property="og:title" content="Incident Ownership: Name the Incident Commander and Decision Rights" />
     <meta
       property="og:description"
-      content="Minimum viable incident ownership: Incident Commander, decision rights, evidence owner, and single source of truth—so teams act fast without chaos."
+      content="Minimum viable incident ownership: an Incident Commander, written decision rights, an evidence owner, and a single source of truth, so teams can act fast without chaos."
     />
     <meta property="og:type" content="article" />
-    <meta
-      property="og:url"
-      content="https://sbcyberlab.com/insights/incident-ownership.html"
-    />
+    <meta property="og:url" content="https://sbcyberlab.com/insights/incident-ownership.html" />
+    <meta property="og:image" content="https://sbcyberlab.com/assets/icon-512.png" />
 
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary" />
-    <meta
-      name="twitter:title"
-      content="Incident Ownership: Name the IC and Decision Rights"
-    />
-    <meta
-      name="twitter:description"
-      content="Minimum viable incident ownership: Incident Commander, decision rights, evidence owner, and single source of truth—so teams act fast without chaos."
-    />
 
-    <!-- Site CSS (keep consistent with your site) -->
-    <link rel="stylesheet" href="/assets/css/styles.css?v=1" />
+    <link rel="icon" href="/assets/favicon.ico" />
+    <link rel="icon" type="image/png" href="/assets/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+
+    <link rel="stylesheet" href="/styles.css?v=4" />
   </head>
 
   <body>
-    <!-- HEADER / NAV (match your existing site nav) -->
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <header class="site-header">
-      <div class="container">
-        <a class="brand" href="/">SB Cyber Lab</a>
-        <nav class="nav">
-          <a href="/insights.html" aria-current="page">Insights</a>
-          <a href="/playbooks.html">Playbooks</a>
-          <a href="/about.html">About</a>
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="SB Cyber Lab home">
+          <img
+            src="/assets/sbcyberlab_logo.png"
+            alt="SB Cyber Lab logo"
+            class="brand-logo"
+            width="240"
+            height="54"
+          />
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" type="button">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="nav-toggle-bars" aria-hidden="true"></span>
+          </button>
+
+          <ul id="nav-menu" class="nav-menu">
+            <li><a href="/insights.html">Insights</a></li>
+            <li><a href="/playbooks/">Playbooks</a></li>
+            <li><a href="/#about">About</a></li>
+            <li><a class="btn btn-small" href="/#contact">Contact</a></li>
+          </ul>
         </nav>
       </div>
     </header>
 
-    <main class="container content">
-      <article class="insight">
-        <header class="insight-header">
-          <p class="kicker">Insight • Forensic Readiness • Incident Response</p>
-          <h1>Incident Ownership: Name the IC and Decision Rights</h1>
-          <p class="lede">
-            If incident ownership isn’t named, you don’t have incident response.
-            You have a meeting.
-          </p>
-        </header>
+    <main id="main">
+      <section class="hero insights-hero" id="top">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">Insight</p>
+            <h1>Incident ownership: name the Incident Commander and decision rights</h1>
+            <p class="muted">By Dr. Stacey Baror &nbsp;•&nbsp; Updated December 25, 2026</p>
+            <p class="lead">
+              If incident ownership isn’t named, you don’t have incident response. <strong>You have a meeting.</strong>
+            </p>
 
-        <section>
-          <h2>The 10-second test</h2>
-          <p>
-            Most “IR plans” fail because nobody can answer these in 10 seconds:
-          </p>
-          <ul>
-            <li><strong>Who is the Incident Commander?</strong></li>
-            <li><strong>Who can isolate systems?</strong></li>
-            <li><strong>Who can disable accounts / reset creds?</strong></li>
-            <li><strong>Who approves customer / legal comms?</strong></li>
-            <li><strong>Who owns the evidence timeline?</strong></li>
-          </ul>
-          <p>
-            When authority is unclear, speed turns into chaos:
-          </p>
-          <ul>
-            <li>Teams argue instead of acting</li>
-            <li>Work duplicates</li>
-            <li>Evidence gets overwritten</li>
-            <li>Decisions get delayed “until leadership joins”</li>
-          </ul>
-        </section>
-
-        <section>
-          <h2>Minimum viable ownership</h2>
-          <p>
-            You don’t need a huge org chart. You need <strong>named ownership</strong>
-            and <strong>written decision rights</strong>.
-          </p>
-
-          <div class="callout">
-            <h3>Ownership model (simple, enforceable)</h3>
-            <ul>
-              <li>
-                <strong>Incident Commander (IC)</strong> — single accountable lead
-                for pace, priorities, and decisions.
-              </li>
-              <li>
-                <strong>Deputy IC</strong> — backup + continuity (shift change,
-                fatigue, availability).
-              </li>
-              <li>
-                <strong>Decision rights</strong> — written down for:
-                <ul>
-                  <li>Containment actions (isolate, block, disable, reset)</li>
-                  <li>Customer / legal / regulator communications</li>
-                  <li>Emergency spend (tools, IR support, contractors)</li>
-                </ul>
-              </li>
-              <li>
-                <strong>Evidence owner</strong> — timeline + log preservation + chain-of-custody
-                discipline (so investigations don’t collapse later).
-              </li>
-              <li>
-                <strong>One channel, one doc</strong> — single source of truth.
-              </li>
-            </ul>
+            <div class="hero-cta">
+              <a class="btn" href="/playbooks/dfir-playbook.html">First 60 minutes</a>
+              <a class="btn btn-ghost" href="/insights.html">Browse insights</a>
+            </div>
           </div>
-        </section>
 
-        <section>
-          <h2>What “written decision rights” actually means</h2>
-          <p>
-            The goal is not bureaucracy. The goal is <strong>fewer debates during impact</strong>.
-            Decision rights should specify:
-          </p>
-          <ul>
-            <li>What actions are pre-approved for the IC (and when)</li>
-            <li>What actions require a designated approver (name/role)</li>
-            <li>What evidence must be preserved before changes (where feasible)</li>
-            <li>How exceptions are logged (who, why, time)</li>
-          </ul>
-        </section>
+          <div class="hero-card" role="region" aria-label="At a glance">
+            <h2 class="card-title">At a glance</h2>
+            <ul class="checklist">
+              <li>One Incident Commander, plus a deputy</li>
+              <li>Decision rights in writing</li>
+              <li>A named evidence owner</li>
+              <li>One channel, one record</li>
+            </ul>
+            <p class="note">Decide it before you need it.</p>
+          </div>
+        </div>
+      </section>
 
-        <section>
-          <h2>Design authority in month zero</h2>
-          <p>
-            If you want control in hour one, you must assign authority in month zero.
-            Make it explicit, rehearse it, and keep it current.
-          </p>
-        </section>
+      <hr class="section-divider" />
 
-        <section class="related">
-          <h2>Related baseline</h2>
-          <p>
-            <strong>Minimum viable logging</strong> (for evidence that holds up under pressure) →
-            <a href="/playbooks/logging.html">playbooks/logging.html</a>
-          </p>
-        </section>
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>The 10-second test</h2>
+            <p>An incident plan is hard to use if no one can answer these questions in 10 seconds.</p>
+          </div>
 
-        <footer class="insight-footer">
-          <p class="tags">
-            #ForensicReadiness #IncidentResponse #CybersecurityLeadership #DFIR #SecurityStrategy
-          </p>
-          <p>
-            Back to <a href="/insights.html">Insights</a>
-          </p>
-        </footer>
-      </article>
+          <div class="insights-grid featured-grid">
+            <article class="insight-card">
+              <p class="kicker">Ask</p>
+              <h3>Can your team answer these now?</h3>
+              <ul class="bullets">
+                <li>Who is the Incident Commander?</li>
+                <li>Who can isolate systems?</li>
+                <li>Who can disable accounts and reset passwords?</li>
+                <li>Who approves messages to customers, regulators, and the media?</li>
+                <li>Who owns the evidence and the timeline?</li>
+              </ul>
+            </article>
+
+            <article class="insight-card">
+              <p class="kicker">Risk</p>
+              <h3>When authority is unclear</h3>
+              <ul class="bullets">
+                <li>Teams argue instead of acting.</li>
+                <li>Work is duplicated.</li>
+                <li>Evidence gets overwritten.</li>
+                <li>Decisions wait “until leadership joins.”</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="section-head compact">
+            <h2>Minimum viable ownership</h2>
+            <p>You don’t need a huge org chart. You need named owners and written decision rights.</p>
+          </div>
+
+          <div class="insights-grid single">
+            <article class="insight-card">
+              <p class="kicker">Roles</p>
+              <h3>Ownership model (simple, enforceable)</h3>
+              <ul class="bullets">
+                <li><strong>Incident Commander (IC):</strong> the single accountable lead for pace, priorities, and decisions. The First 60 Minutes playbook calls this person the Incident Lead.</li>
+                <li><strong>Deputy:</strong> takes over for shift changes, fatigue, or absence.</li>
+                <li><strong>Operations lead:</strong> carries out the technical work, such as isolating systems and resetting accounts.</li>
+                <li><strong>Evidence owner:</strong> preserves logs, keeps the timeline, and records who collected each item, when, and how (the chain of custody).</li>
+                <li><strong>Communications owner:</strong> sends approved updates to staff, customers, and others.</li>
+                <li><strong>One channel, one record:</strong> a single source of truth, kept outside the affected systems in case the attacker can read your email or chat.</li>
+              </ul>
+              <p class="muted">In a small team, one person can hold more than one role. Where you can, keep the Incident Commander free from hands-on technical work, and always name a deputy.</p>
+            </article>
+          </div>
+
+          <div class="section-head compact">
+            <h2>What “written decision rights” means</h2>
+            <p>The goal is not bureaucracy. It is fewer debates while damage is happening.</p>
+          </div>
+
+          <div class="insights-grid featured-grid">
+            <article class="insight-card">
+              <p class="kicker">Define</p>
+              <h3>Write down</h3>
+              <ul class="bullets">
+                <li>What the Incident Commander can do without asking, and when.</li>
+                <li>What needs approval, and from whom (name, role, and phone number).</li>
+                <li>Who decides if the approver cannot be reached, and after how long.</li>
+                <li>What evidence to save before making changes, where feasible.</li>
+                <li>How exceptions are logged (who, why, and when).</li>
+              </ul>
+            </article>
+
+            <article class="insight-card">
+              <p class="kicker">Template</p>
+              <h3>Decision rights to fill in</h3>
+              <ul class="bullets">
+                <li><strong>Isolate a system or take it offline:</strong> decided by ____, backup ____</li>
+                <li><strong>Disable accounts and reset access:</strong> decided by ____, backup ____</li>
+                <li><strong>Emergency spending, up to $____:</strong> decided by ____, backup ____</li>
+                <li><strong>Contact the lawyer and cyber insurer:</strong> done by ____, backup ____</li>
+                <li><strong>External messages and notifications:</strong> approved by ____, backup ____</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="insights-grid single">
+            <article class="insight-card">
+              <p class="kicker">Pre-approve this</p>
+              <h3>If damage is spreading, isolate now</h3>
+              <ul class="bullets">
+                <li>Give the Incident Commander and the operations lead standing authority to isolate affected systems immediately, without waiting for approval.</li>
+                <li>Disconnect from the network. Do not power off or reboot by default, because that destroys evidence held in memory.</li>
+                <li>Log the action as soon as it is done. In all other cases, preserve evidence first, then contain.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="section-head compact">
+            <h2>Assign authority before the incident</h2>
+            <p>Control in the first hour depends on decisions you made months earlier.</p>
+          </div>
+
+          <div class="insights-grid single">
+            <article class="insight-card">
+              <p class="kicker">Do this</p>
+              <h3>Make it real</h3>
+              <ul class="bullets">
+                <li>Get leadership to approve the roles and decision rights in writing.</li>
+                <li>Keep a copy that you can reach if email and shared drives are down.</li>
+                <li>Practice with a short exercise, including one where the Incident Commander is unavailable.</li>
+                <li>Update it when people, suppliers, or systems change.</li>
+              </ul>
+              <p class="muted">Next: <a class="link-strong" href="/playbooks/logging.html">Minimum viable logging →</a> for evidence that holds up under pressure.</p>
+            </article>
+          </div>
+
+          <div class="section-head compact">
+            <h2>Sources and scope</h2>
+          </div>
+
+          <div class="insights-grid single">
+            <article class="insight-card">
+              <ul class="bullets">
+                <li><a class="link-strong" href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations</a></li>
+                <li><a class="link-strong" href="https://www.cisa.gov/stopransomware/ive-been-hit-ransomware">CISA: Ransomware Response Checklist</a></li>
+              </ul>
+              <p class="muted">
+                The ownership model is a simplified starting point for small teams. This is general educational information, not legal or professional advice. See
+                the <a class="link-strong" href="/terms.html">Terms</a>.
+              </p>
+            </article>
+          </div>
+
+          <div class="inline-actions">
+            <a class="btn btn-ghost btn-small" href="/insights.html">Back to insights</a>
+            <a class="btn btn-ghost btn-small" href="/playbooks/">Browse playbooks</a>
+            <a class="btn btn-ghost btn-small" href="#top">Back to top</a>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container">
-        <p>© <span id="y"></span> SB Cyber Lab</p>
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> SB Cyber Lab, part of <a class="link-strong" href="https://somelegroup.com/">Somele Group</a>. All rights reserved.</p>
+        <p class="muted">
+          <a href="/">Home</a>
+          &nbsp;•&nbsp;
+          <a href="/playbooks/">Playbooks</a>
+          &nbsp;•&nbsp;
+          <a href="/insights.html">Insights</a>
+          &nbsp;•&nbsp;
+          <a href="/privacy.html">Privacy</a>
+          &nbsp;•&nbsp;
+          <a href="/terms.html">Terms</a>
+        </p>
       </div>
     </footer>
 
-    <script>
-      document.getElementById("y").textContent = new Date().getFullYear();
-    </script>
+    <script src="/script.js"></script>
   </body>
 </html>
