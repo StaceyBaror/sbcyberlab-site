@@ -7,7 +7,7 @@
 
     <meta
       name="description"
-      content="A practical DFIR playbook for lean teams: what to do in the first 60 minutes of an incident to preserve evidence, contain safely, and keep control."
+      content="A practical DFIR playbook for lean teams: what to do in the first 60 minutes of an incident to stop active damage, preserve evidence, contain safely, and keep control."
     />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://sbcyberlab.com/playbooks/dfir-playbook.html" />
@@ -16,7 +16,7 @@
     <meta property="og:title" content="DFIR First 60 Minutes (Lean Teams) — Playbook" />
     <meta
       property="og:description"
-      content="Preserve first, then contain. A step-by-step DFIR playbook that lean teams can run under pressure."
+      content="Stop active damage, preserve evidence, then contain. A step-by-step DFIR playbook that lean teams can run under pressure."
     />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://sbcyberlab.com/playbooks/dfir-playbook.html" />
@@ -53,7 +53,6 @@
           <ul id="nav-menu" class="nav-menu">
             <li><a href="/insights.html">Insights</a></li>
             <li><a href="/playbooks/">Playbooks</a></li>
-            <li><a href="/#services">Services</a></li>
             <li><a href="/#about">About</a></li>
             <li><a class="btn btn-small" href="/#contact">Contact</a></li>
           </ul>
@@ -67,14 +66,14 @@
           <div class="hero-copy">
             <p class="eyebrow">Playbook</p>
             <h1>DFIR: First 60 minutes (lean teams)</h1>
+            <p class="muted">By Dr. Stacey Baror &nbsp;•&nbsp; Updated December 25, 2026</p>
             <p class="lead">
-              When an incident hits, speed matters — but <strong>evidence</strong> matters more. This playbook helps lean teams preserve evidence, contain
-              safely, and keep leadership in control.
+              When an incident hits, speed matters, and so does <strong>evidence</strong>. This digital forensics and incident response (DFIR) playbook helps
+              lean teams stop active damage, preserve evidence, contain safely, and keep leadership in control.
             </p>
 
             <div class="hero-cta">
-              <a class="btn" href="/#contact">Request incident support</a>
-              <a class="btn btn-ghost" href="/playbooks/">Browse playbooks</a>
+              <a class="btn" href="/playbooks/">Browse playbooks</a>
               <a class="btn btn-ghost" href="/playbooks/forensic-readiness.html">Forensic readiness</a>
             </div>
 
@@ -89,8 +88,8 @@
           <div class="hero-card" role="region" aria-label="At a glance">
             <h2 class="card-title">At a glance</h2>
             <ul class="checklist">
-              <li>Preserve first, then contain</li>
-              <li>Stop the spread without destroying evidence</li>
+              <li>If damage is spreading, isolate now</li>
+              <li>Otherwise, preserve first, then contain</li>
               <li>Executive comms + decision log</li>
               <li>Minimal data collection checklist</li>
             </ul>
@@ -113,9 +112,9 @@
               <p class="kicker">Trigger</p>
               <h3>Run this when you see</h3>
               <ul class="bullets">
-                <li>Suspicious sign-ins, privilege changes, or MFA resets</li>
-                <li>Email forwarding rules, mailbox delegation, or BEC indicators</li>
-                <li>Endpoint malware detection, EDR alerts, or unusual processes</li>
+                <li>Suspicious sign-ins, privilege changes, or multi-factor authentication (MFA) resets</li>
+                <li>Email forwarding rules, mailbox delegation, or signs of business email compromise (BEC)</li>
+                <li>Endpoint malware detection, endpoint detection and response (EDR) alerts, or unusual processes</li>
                 <li>Ransom note, encryption activity, or sudden service outages</li>
               </ul>
             </article>
@@ -123,7 +122,30 @@
 
           <div class="section-head compact">
             <h2>Principle</h2>
-            <p>Most teams lose the investigation in the first hour. The fix is simple: preserve first, then contain.</p>
+            <p>
+              Early mistakes can permanently destroy evidence. <strong>If damage is spreading, isolate now. Otherwise, preserve first, then contain.</strong>
+            </p>
+          </div>
+
+          <div class="insights-grid single">
+            <article class="insight-card">
+              <p class="kicker">Act now</p>
+              <h3>Do these immediately if they apply</h3>
+              <ul class="bullets">
+                <li>
+                  <strong>Ransomware or active encryption:</strong> disconnect affected systems from the network now (unplug the cable, turn off Wi-Fi, or
+                  isolate through EDR). Do not wait for the evidence steps below.
+                </li>
+                <li>
+                  <strong>Do not power off or reboot by default.</strong> Shutting down destroys evidence held in memory. Power down only if you cannot
+                  disconnect the system and the damage is still spreading.
+                </li>
+                <li>
+                  <strong>Money sent to a fraudulent account:</strong> call your bank now, using a number you already trust, and request a recall. In the US,
+                  also report it to the FBI at <a class="link-strong" href="https://www.ic3.gov/">ic3.gov</a>.
+                </li>
+              </ul>
+            </article>
           </div>
 
           <div class="insights-grid">
@@ -154,8 +176,11 @@
               <ul class="bullets">
                 <li>Name an <strong>Incident Lead</strong> and an <strong>Ops Lead</strong> (two people, minimum).</li>
                 <li>Start a <strong>Decision Log</strong>: time, action, who approved, why.</li>
-                <li>Create a dedicated incident channel (internal) and a single executive update thread.</li>
-                <li>Do not “fix everything” yet. First, confirm what you’re seeing.</li>
+                <li>
+                  Set up a dedicated incident channel and a single executive update thread <strong>outside the affected systems</strong>, such as phone calls.
+                  Assume the attacker can read company email and chat.
+                </li>
+                <li>If damage is spreading, isolate affected systems now and log it. Otherwise, confirm what you’re seeing before changing anything.</li>
               </ul>
 
               <div class="insight-card" style="margin-top: 1rem;">
@@ -169,6 +194,7 @@
                   <li><strong>Reason + expected impact:</strong> why we did it + what we expect to happen</li>
                 </ul>
                 <p class="muted">Tip: attach evidence references (log export ID, screenshot, ticket link) whenever possible.</p>
+                <p class="muted">Record facts, not guesses or blame. This log may be disclosed in a legal case.</p>
               </div>
             </article>
 
@@ -176,19 +202,31 @@
               <p class="kicker">10–25 minutes</p>
               <h3>Preserve the timeline</h3>
               <ul class="bullets">
-                <li>Confirm time sync (NTP) and capture current time references.</li>
+                <li>Record each system’s clock time and its offset from a trusted source. Do not correct clocks until evidence is captured.</li>
+                <li>Capture memory from key affected systems while they are still running, if you have the tools and skills.</li>
                 <li>Export high-signal logs: identity, admin/audit, email, endpoint alerts.</li>
                 <li>Snapshot key accounts: recent sign-ins, MFA status, role assignments.</li>
+                <li>
+                  For every export: calculate a hash (such as SHA-256), keep the original read-only, work from a copy, and record who collected it, when, from
+                  where, and how.
+                </li>
                 <li>Record affected assets: user IDs, hostnames, IPs, mailbox, tenant, timestamps.</li>
+                <li>Pause automatic deletion and log rollover where you can.</li>
+                <li>
+                  Notify your lawyer and cyber insurer. Your policy may require early notice or approved vendors, and your lawyer can advise on legal privilege
+                  and notification deadlines.
+                </li>
               </ul>
             </article>
 
             <article class="insight-card">
               <p class="kicker">25–45 minutes</p>
               <h3>Contain without destroying evidence</h3>
+              <p class="muted">If damage is spreading, you have already isolated affected systems. Use this window to complete containment.</p>
               <ul class="bullets">
-                <li>Isolate affected endpoints (network isolation preferred over wipe/reimage).</li>
-                <li>Disable suspicious sessions/tokens; force re-authentication where needed.</li>
+                <li>Isolate any remaining affected endpoints (network isolation preferred over wipe/reimage).</li>
+                <li>Revoke suspicious sessions and tokens, reset affected passwords, and force re-authentication.</li>
+                <li>Remove unknown MFA methods and suspicious app permissions (capture before removing).</li>
                 <li>Remove malicious email forwarding rules and mailbox delegates (capture before removing).</li>
                 <li>Limit privilege escalation: temporary lock on role changes until control is restored.</li>
               </ul>
@@ -200,14 +238,14 @@
               <ul class="bullets">
                 <li>Produce a one-page situation report: what we know, what we don’t, what we did, what’s next.</li>
                 <li>Assign owners for: investigation, containment, communications, and business continuity.</li>
-                <li>Decide: internal-only response vs external IR support and legal/compliance involvement.</li>
+                <li>Decide with your lawyer and insurer: internal-only response or external incident response support, and which notifications are required.</li>
               </ul>
             </article>
           </div>
 
           <div class="section-head compact">
             <h2>Minimum evidence checklist</h2>
-            <p>Collect only what you can reliably preserve and explain.</p>
+            <p>Start with these. Preserve anything else that may be relevant, and record any gaps.</p>
           </div>
 
           <div class="insights-grid single">
@@ -219,12 +257,33 @@
                 <li>Admin/audit logs (role changes, policy edits, logging changes)</li>
                 <li>Email artifacts (forwarding rules, mailbox access, suspicious messages)</li>
                 <li>Endpoint detections (EDR events, malware, suspicious processes)</li>
+                <li>Memory captures from key affected systems (where possible)</li>
+                <li>Ransom notes and samples of encrypted files</li>
+                <li>Payment details, if money was sent (accounts, amounts, dates, messages)</li>
                 <li>Affected asset list + time window + user list</li>
                 <li>Decision Log (actions and approvals)</li>
+                <li>Evidence record for each item (hash, collector, time, source, method)</li>
               </ul>
               <p class="muted">
                 Want the baseline that makes this easier?
                 <a class="link-strong" href="/playbooks/logging.html">Minimum viable logging →</a>
+              </p>
+            </article>
+          </div>
+
+          <div class="section-head compact">
+            <h2>Sources and scope</h2>
+          </div>
+
+          <div class="insights-grid single">
+            <article class="insight-card">
+              <ul class="bullets">
+                <li><a class="link-strong" href="https://www.cisa.gov/stopransomware/ive-been-hit-ransomware">CISA: Ransomware Response Checklist</a></li>
+                <li><a class="link-strong" href="https://www.ic3.gov/CrimeInfo/BEC">FBI IC3: Business Email Compromise</a></li>
+              </ul>
+              <p class="muted">
+                This is general educational information, not legal or professional advice for a specific incident. See the
+                <a class="link-strong" href="/terms.html">Terms</a>.
               </p>
             </article>
           </div>
