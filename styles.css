@@ -1019,3 +1019,10 @@ input:focus, textarea:focus, select:focus{
   .roles-band { flex-direction: column; align-items: flex-start; }
   .roles-band-left { flex-direction: column; }
 }
+
+/* Keep the Contact button readable in the menu */
+.nav-menu a.btn,
+.nav-menu a.btn:hover{
+  color:#fff;
+  background: var(--navy);
+}
