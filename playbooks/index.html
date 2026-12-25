@@ -7,7 +7,7 @@
 
     <meta
       name="description"
-      content="Actionable cybersecurity playbooks: minimum viable logging, forensic readiness, secure SDLC, and incident-ready operations for lean teams."
+      content="Free cybersecurity playbooks for lean teams: minimum viable logging, forensic readiness, secure software development, and the first 60 minutes of an incident."
     />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://sbcyberlab.com/playbooks/" />
@@ -16,7 +16,7 @@
     <meta property="og:title" content="SB Cyber Lab — Playbooks" />
     <meta
       property="og:description"
-      content="Step-by-step guides and checklists for secure delivery, forensic readiness, and practical incident preparedness."
+      content="Free step-by-step guides and checklists for secure delivery, forensic readiness, and practical incident preparedness."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://sbcyberlab.com/playbooks/" />
@@ -53,7 +53,6 @@
           <ul id="nav-menu" class="nav-menu">
             <li><a href="/insights.html">Insights</a></li>
             <li><a href="/playbooks/" aria-current="page">Playbooks</a></li>
-            <li><a href="/#services">Services</a></li>
             <li><a href="/#about">About</a></li>
             <li><a class="btn btn-small" href="/#contact">Contact</a></li>
           </ul>
@@ -72,12 +71,11 @@
             </h1>
 
             <p class="lead">
-              Step-by-step implementation guides, checklists, and templates—designed for leaders and lean teams who need defensible security basics without
-              bureaucracy.
+              Free step-by-step guides, checklists, and templates for leaders and lean teams who need defensible security basics without bureaucracy.
             </p>
 
             <div class="hero-cta">
-              <a class="btn" href="/#contact">Request implementation support</a>
+              <a class="btn" href="#library">See the playbooks</a>
               <a class="btn btn-ghost" href="/insights.html">Browse insights</a>
             </div>
           </div>
@@ -88,20 +86,20 @@
               <li>Start with the baseline checklist.</li>
               <li>Implement in small, reversible steps.</li>
               <li>Assign owners for alerts and actions.</li>
-              <li>Review monthly and tighten over time.</li>
+              <li>Review regularly and tighten over time.</li>
             </ul>
-            <p class="note">Simple. Measurable. Repeatable.</p>
+            <p class="note">In an active incident? Go to <a class="link-strong" href="/playbooks/dfir-playbook.html">First 60 minutes</a>.</p>
           </div>
         </div>
       </section>
 
       <hr class="section-divider" />
 
-      <section class="section">
+      <section class="section" id="library">
         <div class="container">
           <div class="section-head">
             <h2>Playbooks library</h2>
-            <p>Evergreen guides you can run. Updated as the field evolves.</p>
+            <p>Free guides you can run with a small team.</p>
           </div>
 
           <div class="insights-grid">
@@ -115,13 +113,13 @@
                 <li>A small alert set with owners and next steps.</li>
               </ul>
               <p class="muted">
-                <a class="link-strong" href="/playbooks/logging.html">Open playbook →</a>
+                <a class="link-strong" href="/playbooks/logging.html" aria-label="Open the minimum viable logging playbook">Open playbook →</a>
               </p>
             </article>
 
             <article class="insight-card" id="what-not-to-log-first">
               <p class="kicker">Playbook</p>
-              <h3>What NOT to log first (SMBs)</h3>
+              <h3>What NOT to log first (small businesses)</h3>
               <p class="muted">A guardrails playbook: avoid noise-first logging and prioritize evidence-first signals that produce answers.</p>
               <ul class="bullets">
                 <li>Common failure patterns that create alert fatigue.</li>
@@ -129,7 +127,7 @@
                 <li>A starter alert set with owners and next actions.</li>
               </ul>
               <p class="muted">
-                <a class="link-strong" href="/playbooks/what-not-to-log-first.html">Open playbook →</a>
+                <a class="link-strong" href="/playbooks/what-not-to-log-first.html" aria-label="Open the what not to log first playbook">Open playbook →</a>
               </p>
             </article>
 
@@ -138,12 +136,12 @@
               <h3>Forensic readiness in SaaS systems</h3>
               <p class="muted">Make evidence reliable before incidents happen: logging, integrity, retention, and response workflow readiness.</p>
               <ul class="bullets">
-                <li>Evidence-ready telemetry checklist.</li>
-                <li>Integrity + time + access controls.</li>
-                <li>Incident workflow: preserve first, then analyze.</li>
+                <li>What to log, and what each provider keeps.</li>
+                <li>Integrity, time, and access controls.</li>
+                <li>Incident workflow: stop active damage, preserve, then analyze a copy.</li>
               </ul>
               <p class="muted">
-                <a class="link-strong" href="/playbooks/forensic-readiness.html">Open playbook →</a>
+                <a class="link-strong" href="/playbooks/forensic-readiness.html" aria-label="Open the forensic readiness playbook">Open playbook →</a>
               </p>
             </article>
 
@@ -151,36 +149,41 @@
               <p class="kicker">Playbook</p>
               <h3>DFIR: First 60 minutes (lean teams)</h3>
               <p class="muted">
-                A step-by-step incident playbook for the first hour: preserve evidence, contain safely, and keep leadership in control.
+                A digital forensics and incident response (DFIR) guide for the first hour: stop active damage, preserve evidence, and contain safely.
               </p>
               <ul class="bullets">
-                <li>Preserve first, then contain (avoid timeline destruction).</li>
-                <li>Minimum evidence checklist: identity, admin/audit, email, endpoint.</li>
-                <li>Executive posture: decision log + SITREP + clear ownership.</li>
+                <li>If damage is spreading, isolate now. Otherwise, preserve first, then contain.</li>
+                <li>Minimum evidence checklist: identity, admin/audit, email, endpoint, memory.</li>
+                <li>Leadership control: decision log, situation report, and clear ownership.</li>
               </ul>
               <p class="muted">
-                <a class="link-strong" href="/playbooks/dfir-playbook.html">Open playbook →</a>
+                <a class="link-strong" href="/playbooks/dfir-playbook.html" aria-label="Open the first 60 minutes playbook">Open playbook →</a>
               </p>
             </article>
 
             <article class="insight-card" id="secure-sdlc">
               <p class="kicker">Playbook</p>
               <h3>Secure SDLC for lean teams</h3>
-              <p class="muted">A lightweight Secure SDLC that fits real CI/CD, with measurable gates (not security theater).</p>
+              <p class="muted">
+                A lightweight secure software development lifecycle (SDLC) that fits real release pipelines, with measurable gates (not security theater).
+              </p>
               <ul class="bullets">
                 <li>Minimum viable controls per stage.</li>
                 <li>Threat modeling that stays repeatable.</li>
                 <li>Metrics you can track without overhead.</li>
               </ul>
               <p class="muted">
-                <a class="link-strong" href="/playbooks/secure-sdlc.html">Open playbook →</a>
+                <a class="link-strong" href="/playbooks/secure-sdlc.html" aria-label="Open the secure SDLC playbook">Open playbook →</a>
               </p>
             </article>
           </div>
 
+          <p class="muted">
+            These guides are general educational information, not legal or professional advice. See the <a class="link-strong" href="/terms.html">Terms</a>.
+          </p>
+
           <div class="inline-actions">
-            <a class="btn btn-ghost btn-small" href="/#services">View services</a>
-            <a class="btn btn-ghost btn-small" href="/#contact">Contact</a>
+            <a class="btn btn-ghost btn-small" href="/insights.html">Browse insights</a>
             <a class="btn btn-ghost btn-small" href="#top">Back to top</a>
           </div>
         </div>
@@ -192,6 +195,8 @@
         <p>© <span id="year"></span> SB Cyber Lab. All rights reserved.</p>
         <p class="muted">
           <a href="/">Home</a>
+          &nbsp;•&nbsp;
+          <a href="/playbooks/">Playbooks</a>
           &nbsp;•&nbsp;
           <a href="/insights.html">Insights</a>
           &nbsp;•&nbsp;
