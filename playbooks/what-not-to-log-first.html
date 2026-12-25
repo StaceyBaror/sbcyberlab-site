@@ -3,22 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>What NOT to log first (SMBs) | SB Cyber Lab Playbook</title>
+    <title>What NOT to log first (small businesses) | SB Cyber Lab Playbook</title>
 
     <meta
       name="description"
-      content="A practical playbook for SMBs on what not to log first—avoid noise, start evidence-first, and build a defensible logging baseline."
+      content="A practical playbook for small businesses on what not to log first—avoid noise, start evidence-first, and build a defensible logging baseline."
     />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://sbcyberlab.com/playbooks/what-not-to-log-first.html" />
 
     <meta property="og:site_name" content="SB Cyber Lab" />
-    <meta property="og:title" content="What NOT to log first (SMBs) — Playbook" />
+    <meta property="og:title" content="What NOT to log first (small businesses) — Playbook" />
     <meta
       property="og:description"
-      content="Avoid logging noise. Start with evidence-first signals (identity, endpoint, email, admin) to answer what happened—fast."
+      content="Avoid logging noise. Start with evidence-first signals (identity, endpoint, email, admin, internet-facing systems) to answer what happened—fast."
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="article" />
     <meta property="og:url" content="https://sbcyberlab.com/playbooks/what-not-to-log-first.html" />
     <meta property="og:image" content="https://sbcyberlab.com/assets/icon-512.png" />
 
@@ -51,9 +51,8 @@
           </button>
 
           <ul id="nav-menu" class="nav-menu">
-            <li><a href="/#services">Services</a></li>
-            <li><a href="/playbooks/">Playbooks</a></li>
             <li><a href="/insights.html">Insights</a></li>
+            <li><a href="/playbooks/">Playbooks</a></li>
             <li><a href="/#about">About</a></li>
             <li><a class="btn btn-small" href="/#contact">Contact</a></li>
           </ul>
@@ -66,16 +65,16 @@
         <div class="container hero-inner">
           <div class="hero-copy">
             <p class="eyebrow">Playbook</p>
-            <h1>What NOT to log first (SMBs)</h1>
+            <h1>What NOT to log first (small businesses)</h1>
+            <p class="muted">By Dr. Stacey Baror &nbsp;•&nbsp; Updated December 25, 2026</p>
             <p class="lead">
               Stop wasting time and budget on noise. This playbook helps you prioritize logs that preserve evidence of action—so you can answer
               <strong>what happened</strong> quickly during incidents.
             </p>
 
             <div class="hero-cta">
-              <a class="btn" href="/#contact">Request a consultation</a>
+              <a class="btn" href="/playbooks/logging.html">Minimum viable logging</a>
               <a class="btn btn-ghost" href="/playbooks/">Browse playbooks</a>
-              <a class="btn btn-ghost" href="/playbooks/logging.html">Minimum viable logging</a>
             </div>
           </div>
 
@@ -103,14 +102,15 @@
           <div class="insights-grid single">
             <article class="insight-card">
               <p class="kicker">Goal</p>
-              <h3>Answer the only incident question that matters</h3>
+              <h3>Answer the first question in any incident</h3>
               <p class="muted">
                 Your logging program should reliably reconstruct:
-                <strong>who did what, from where, with what access</strong>.
+                <strong>who did what, when, from where, and with what access</strong>.
               </p>
               <ul class="bullets">
                 <li>Who: identity and permissions</li>
                 <li>What: actions and changes</li>
+                <li>When: date and time in UTC, from a trusted time source</li>
                 <li>Where: device, IP, location, tenant/context</li>
                 <li>Access: roles, elevation, admin activity</li>
               </ul>
@@ -119,7 +119,7 @@
 
           <div class="section-head compact">
             <h2>What NOT to do first</h2>
-            <p>These are common failure patterns. They create noise, not answers.</p>
+            <p>These are common failure patterns. They create noise, risk, or gaps instead of answers.</p>
           </div>
 
           <div class="insights-grid">
@@ -143,29 +143,45 @@
 
             <article class="insight-card">
               <p class="kicker">Avoid</p>
-              <h3>SIEM tuning before scope and ownership</h3>
-              <p class="muted">Rules without ownership and response actions produce alerts that no one closes.</p>
+              <h3>Tuning alert tools before scope and ownership</h3>
+              <p class="muted">Rules in a security information and event management (SIEM) tool need an owner and a response. Without them, no one closes the alerts.</p>
+            </article>
+
+            <article class="insight-card">
+              <p class="kicker">Never</p>
+              <h3>Passwords and sensitive data in logs</h3>
+              <p class="muted">Do not log passwords, access tokens, or full payment card numbers. Limit personal data to what you need.</p>
+            </article>
+
+            <article class="insight-card">
+              <p class="kicker">Never</p>
+              <h3>Switching off logs you already have</h3>
+              <p class="muted">
+                “Not first” does not mean “delete.” Check your legal, contract, and insurance duties before you reduce or remove any logs. Never do it during an
+                incident or legal dispute.
+              </p>
             </article>
           </div>
 
           <div class="section-head compact">
             <h2>What to do first (evidence-first sequence)</h2>
-            <p>Follow this order. It gets you to a defensible baseline fast.</p>
+            <p>Start in this order. If a different system matters most to your business, move it up.</p>
           </div>
 
           <div class="insights-grid single">
             <article class="insight-card">
               <p class="kicker">Step-by-step</p>
-              <h3>Four signals first</h3>
+              <h3>Five signals first</h3>
               <ol class="bullets">
-                <li><strong>Identity</strong>: sign-ins, MFA, lockouts, risky login indicators, privilege changes</li>
+                <li><strong>Identity</strong>: sign-ins, multi-factor authentication (MFA) changes, lockouts, risky login indicators, privilege changes</li>
                 <li><strong>Endpoint</strong>: malware/quarantine events, new admin group membership, suspicious process execution (high-signal)</li>
                 <li><strong>Email</strong>: forwarding rules, mailbox delegation, unusual access, suspicious link/attachment indicators</li>
-                <li><strong>Admin &amp; audit</strong>: changes to roles, policies, logging settings, and critical configuration</li>
+                <li><strong>Admin &amp; audit</strong>: changes to roles, policies, logging settings, and critical configuration, including your main cloud services</li>
+                <li><strong>Internet-facing systems</strong>: VPN and remote access sign-ins, firewall changes, public website and server access</li>
               </ol>
 
               <p class="muted">
-                Once these are stable, expand into application logs and cloud service logs—selectively, based on incident questions.
+                Once these are stable, expand into detailed application and cloud activity logs, based on your incident questions.
               </p>
             </article>
           </div>
@@ -186,8 +202,13 @@
                 <li>Email forwarding rule created or mailbox delegation granted</li>
                 <li>Suspicious sign-in location or impossible travel pattern</li>
                 <li>Endpoint malware detected, quarantined, or protections disabled</li>
-                <li>Logs stop arriving (visibility gap)</li>
+                <li>Logging turned off, or logs stop arriving (visibility gap)</li>
               </ul>
+              <p class="muted">
+                Save the evidence before you change anything, unless damage is spreading. In that case, isolate affected systems first. See the
+                <a class="link-strong" href="/playbooks/logging.html#alerts">next step for each main alert</a> and the
+                <a class="link-strong" href="/playbooks/dfir-playbook.html">first 60 minutes playbook</a>.
+              </p>
             </article>
           </div>
 
@@ -201,11 +222,12 @@
               <p class="kicker">Done when</p>
               <h3>A defensible baseline is in place</h3>
               <ul class="bullets">
-                <li>You can reconstruct a user/admin action timeline in under 30 minutes.</li>
+                <li>You can reconstruct a user/admin action timeline within a target time you have set and tested (for example, 30 minutes).</li>
                 <li>Log access is restricted and auditable.</li>
-                <li>Retention is set and matches business/regulatory needs.</li>
+                <li>Retention is set and tested. A practical starting point is at least 90 days searchable and 12 months in total, adjusted for your legal, contract, and privacy duties.</li>
+                <li>Key logs are stored where a compromised admin account cannot change or delete them.</li>
                 <li>Every alert has an owner and a written next step.</li>
-                <li>You have run at least one tabletop using your logs to answer “what happened?”</li>
+                <li>You have run at least one practice incident (tabletop exercise) using your logs to answer “what happened?”</li>
               </ul>
               <p class="muted">
                 If you want the full baseline, use:
@@ -214,9 +236,29 @@
             </article>
           </div>
 
+          <div class="section-head compact">
+            <h2>Sources and scope</h2>
+          </div>
+
+          <div class="insights-grid single">
+            <article class="insight-card">
+              <ul class="bullets">
+                <li>
+                  <a class="link-strong" href="https://www.cisa.gov/resources-tools/resources/best-practices-event-logging-and-threat-detection">CISA and partners: Best Practices for Event Logging and Threat Detection</a>
+                </li>
+                <li><a class="link-strong" href="https://www.cisa.gov/use-logging-business-systems">CISA: Use Logging on Business Systems</a></li>
+                <li>PCI DSS v4.0.1, requirement 10.5.1: used here as a reference point for log retention.</li>
+              </ul>
+              <p class="muted">
+                The order above is a simplified starting point for small teams, not CISA’s own ranking. This is general educational information, not legal or
+                professional advice. See the <a class="link-strong" href="/terms.html">Terms</a>.
+              </p>
+            </article>
+          </div>
+
           <div class="inline-actions">
             <a class="btn btn-ghost btn-small" href="/playbooks/">Back to playbooks</a>
-            <a class="btn btn-ghost btn-small" href="/insights.html">Back to insights</a>
+            <a class="btn btn-ghost btn-small" href="/insights.html">Browse insights</a>
             <a class="btn btn-ghost btn-small" href="#top">Back to top</a>
           </div>
         </div>
@@ -225,9 +267,13 @@
 
     <footer class="footer">
       <div class="container footer-inner">
-        <p>© <span id="year"></span> SB Cyber Lab. All rights reserved.</p>
+        <p>© <span id="year"></span> SB Cyber Lab, part of <a class="link-strong" href="https://somelegroup.com/">Somele Group</a>. All rights reserved.</p>
         <p class="muted">
           <a href="/">Home</a>
+          &nbsp;•&nbsp;
+          <a href="/playbooks/">Playbooks</a>
+          &nbsp;•&nbsp;
+          <a href="/insights.html">Insights</a>
           &nbsp;•&nbsp;
           <a href="/privacy.html">Privacy</a>
           &nbsp;•&nbsp;
