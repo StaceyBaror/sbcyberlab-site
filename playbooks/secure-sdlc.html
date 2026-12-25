@@ -18,7 +18,7 @@
       property="og:description"
       content="A practical Secure SDLC baseline for lean teams: repeatable threat modeling, CI/CD security gates, and measurable controls."
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="article" />
     <meta property="og:url" content="https://sbcyberlab.com/playbooks/secure-sdlc.html" />
     <meta property="og:image" content="https://sbcyberlab.com/assets/icon-512.png" />
 
@@ -47,7 +47,6 @@
           <ul id="nav-menu" class="nav-menu">
             <li><a href="/insights.html">Insights</a></li>
             <li><a href="/playbooks/">Playbooks</a></li>
-            <li><a href="/#services">Services</a></li>
             <li><a href="/#about">About</a></li>
             <li><a class="btn btn-small" href="/#contact">Contact</a></li>
           </ul>
@@ -61,12 +60,14 @@
           <div class="hero-copy">
             <p class="eyebrow">Playbook</p>
             <h1>Secure SDLC for lean teams</h1>
+            <p class="muted">By Dr. Stacey Baror &nbsp;•&nbsp; Updated December 25, 2026</p>
             <p class="lead">
-              A Secure SDLC that fits real delivery: small, measurable controls embedded in CI/CD—without slowing teams down or creating “checkbox security.”
+              A secure software development lifecycle (SDLC) that fits real delivery: small, measurable controls built into your automated build and release
+              pipeline (CI/CD), without “checkbox security.”
             </p>
             <div class="hero-cta">
-              <a class="btn" href="/#contact">Request an SDLC review</a>
-              <a class="btn btn-ghost" href="/playbooks/">Back to playbooks</a>
+              <a class="btn" href="/playbooks/">Browse playbooks</a>
+              <a class="btn btn-ghost" href="/insights/secure-by-design.html">Why “Secure by Design” fails</a>
             </div>
           </div>
 
@@ -75,9 +76,9 @@
             <ul class="checklist">
               <li>Who: Product + engineering teams.</li>
               <li>Outcome: Repeatable gates + metrics.</li>
-              <li>Time: 1 week baseline, then iterate.</li>
+              <li>Start: One important repository, then expand.</li>
             </ul>
-            <p class="note">Version 1.0 — baseline-first.</p>
+            <p class="note">Version 1.1 — baseline-first.</p>
           </div>
         </div>
       </section>
@@ -91,13 +92,14 @@
             <p>A minimum viable Secure SDLC: clear gates, lightweight threat modeling, and security signals you can measure.</p>
           </div>
 
-          <div class="insights-grid">
+          <div class="insights-grid featured-grid">
             <article class="insight-card">
               <h3>Deliverables</h3>
               <ul class="bullets">
                 <li>Secure SDLC stages and “done” definitions.</li>
-                <li>CI/CD security gates (SAST/deps/secrets/IaC) aligned to risk.</li>
+                <li>CI/CD security gates for secrets, dependencies, code, and infrastructure, aligned to risk.</li>
                 <li>Threat modeling mini-template that teams actually use.</li>
+                <li>A process for exceptions and reported vulnerabilities.</li>
                 <li>Metrics: coverage, findings, remediation time, release hygiene.</li>
               </ul>
             </article>
@@ -105,7 +107,7 @@
             <article class="insight-card">
               <h3>Core principle</h3>
               <p class="muted">
-                Don’t try to do everything. Do a small number of controls extremely well, make them repeatable, then expand. Most teams fail by starting too big.
+                Don’t try to do everything. Do a small number of controls extremely well, make them repeatable, then expand. Starting too big makes controls hard to sustain.
               </p>
             </article>
           </div>
@@ -120,42 +122,68 @@
               <h3>Step 1 — Define your “crown jewels”</h3>
               <ul class="bullets">
                 <li>List critical data + systems (identity, payments, admin, production pipelines).</li>
-                <li>Decide what must never ship broken (auth, secrets, critical vulns).</li>
+                <li>Decide what must never ship broken (authentication, exposed secrets, known exploited vulnerabilities).</li>
               </ul>
 
-              <h3>Step 2 — Add minimum CI/CD gates</h3>
+              <h3>Step 2 — Protect the code and the pipeline</h3>
               <ul class="bullets">
-                <li>Secrets scanning (block on secrets).</li>
-                <li>Dependency scanning (block on critical known exploited / critical CVEs).</li>
-                <li>SAST (warn first, then block on a short ruleset).</li>
-                <li>IaC scanning (block on highest-risk misconfigs).</li>
+                <li>Require multi-factor authentication (MFA) for everyone with access to code or releases.</li>
+                <li>Protect the main branch: no direct pushes, and at least one review by someone other than the author.</li>
+                <li>Give pipeline accounts and tokens the least access they need, and make them short-lived where possible.</li>
+                <li>Pin third-party build steps to a fixed version, and review them before updating.</li>
               </ul>
 
-              <h3>Step 3 — Make threat modeling tiny and repeatable</h3>
+              <h3>Step 3 — Add minimum CI/CD gates</h3>
               <ul class="bullets">
-                <li>Every new “major feature” gets a 30-minute threat model.</li>
-                <li>Capture: assets, entry points, trust boundaries, abuse cases, mitigations.</li>
+                <li><strong>Secrets scanning:</strong> block the change. If a secret was already committed, revoke or rotate it first, then check whether it was used. Deleting it from the code is not enough.</li>
+                <li>
+                  <strong>Dependency scanning:</strong> block known exploited vulnerabilities (check CISA’s
+                  <a class="link-strong" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">KEV catalog</a>) and critical ones that have a fix.
+                </li>
+                <li><strong>Static code analysis (SAST):</strong> warn first, then block on a short ruleset.</li>
+                <li><strong>Infrastructure as code (IaC) scanning:</strong> block the highest-risk misconfigurations.</li>
+                <li><strong>Exceptions:</strong> record the reason, the owner, the approver, and an expiry date.</li>
+                <li><strong>AI-generated code:</strong> apply the same review and gates as any other code.</li>
               </ul>
 
-              <h3>Step 4 — Define secure defaults</h3>
+              <h3>Step 4 — Make threat modeling tiny and repeatable</h3>
               <ul class="bullets">
-                <li>Logging: security events are captured (auth, admin, key actions).</li>
-                <li>Auth: MFA for admin, least privilege, no shared accounts.</li>
+                <li>Every new “major feature” gets a threat model. Aim for 30 minutes, and take longer for high-risk features.</li>
+                <li>Capture: assets, entry points, trust boundaries, abuse cases, mitigations, and an owner for each action.</li>
+                <li>Revisit it when the design changes or after an incident.</li>
+              </ul>
+
+              <h3>Step 5 — Define secure defaults</h3>
+              <ul class="bullets">
+                <li>Logging: security events are captured (sign-ins, admin changes, key actions).</li>
+                <li>Access: MFA for admin, least privilege, no shared accounts.</li>
                 <li>Secrets: never in code; rotated; scoped.</li>
-                <li>Deployment: immutable builds, versioned artifacts.</li>
+                <li>Deployment: immutable builds, versioned and signed artifacts, and a tested way to roll back.</li>
+                <li>Components: keep an inventory of what is in each release (a software bill of materials, or SBOM).</li>
               </ul>
 
-              <h3>Step 5 — Add “evidence-ready” logging to SDLC</h3>
+              <h3>Step 6 — Add “evidence-ready” logging to SDLC</h3>
               <ul class="bullets">
                 <li>Ship an audit trail for major actions.</li>
-                <li>Document log fields and retention before production.</li>
+                <li>Document log fields and retention before production. See <a class="link-strong" href="/playbooks/logging.html">minimum viable logging</a>.</li>
+                <li>Never log passwords, access tokens, or full payment card numbers. Limit personal data to what you need.</li>
+                <li>Keep build and deployment records, so you can prove what was released, when, and by whom.</li>
               </ul>
 
-              <h3>Step 6 — Track metrics that matter</h3>
+              <h3>Step 7 — Handle vulnerabilities after release</h3>
+              <ul class="bullets">
+                <li>Publish a simple way for people to report a security problem, and name who responds.</li>
+                <li>Set fix deadlines by risk, with the shortest for vulnerabilities already being exploited.</li>
+                <li>After each serious issue, find the root cause and add a check to prevent a repeat.</li>
+                <li>If you suspect a compromise, follow the <a class="link-strong" href="/playbooks/dfir-playbook.html">first 60 minutes playbook</a>.</li>
+              </ul>
+
+              <h3>Step 8 — Track metrics that matter</h3>
               <ul class="bullets">
                 <li>Time-to-fix for high severity findings.</li>
                 <li>Release hygiene: percentage of releases passing all gates.</li>
                 <li>Coverage: repositories with baseline controls enabled.</li>
+                <li>Exceptions: how many are open, and how many have expired.</li>
               </ul>
             </article>
           </div>
@@ -168,17 +196,37 @@
           <div class="insights-grid single">
             <article class="insight-card">
               <ul class="checklist">
-                <li>Secrets scanning blocks merges.</li>
-                <li>Dependency scanning blocks critical known exploited issues.</li>
-                <li>IaC scanning blocks high-risk misconfigs.</li>
+                <li>MFA, branch protection, and code review are enforced.</li>
+                <li>Secrets scanning blocks merges, and exposed secrets are revoked or rotated.</li>
+                <li>Dependency scanning blocks known exploited issues and critical ones that have a fix.</li>
+                <li>IaC scanning blocks high-risk misconfigurations.</li>
                 <li>Threat modeling template exists and is used.</li>
                 <li>Security event logging is defined before production.</li>
-                <li>Metrics are tracked monthly and reviewed.</li>
+                <li>Every exception has an owner and an expiry date.</li>
+                <li>There is a public way to report vulnerabilities.</li>
+                <li>Metrics are tracked and reviewed on a schedule.</li>
               </ul>
 
               <p class="muted">
-                Want this mapped to your exact pipelines?
-                <a class="link-strong" href="/#contact">Request a consultation</a>.
+                Next:
+                <a class="link-strong" href="/playbooks/forensic-readiness.html">Forensic readiness in SaaS systems →</a>
+              </p>
+            </article>
+          </div>
+
+          <div class="section-head compact">
+            <h2>Sources and scope</h2>
+          </div>
+
+          <div class="insights-grid single">
+            <article class="insight-card">
+              <ul class="bullets">
+                <li><a class="link-strong" href="https://csrc.nist.gov/projects/ssdf">NIST: Secure Software Development Framework (SP 800-218)</a></li>
+                <li><a class="link-strong" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA: Known Exploited Vulnerabilities Catalog</a></li>
+              </ul>
+              <p class="muted">
+                This playbook is a simplified starting point, not a full implementation of the NIST framework. It is general educational information, not legal or
+                professional advice. See the <a class="link-strong" href="/terms.html">Terms</a>.
               </p>
             </article>
           </div>
@@ -194,9 +242,13 @@
 
     <footer class="footer">
       <div class="container footer-inner">
-        <p>© <span id="year"></span> SB Cyber Lab. All rights reserved.</p>
+        <p>© <span id="year"></span> SB Cyber Lab, part of <a class="link-strong" href="https://somelegroup.com/">Somele Group</a>. All rights reserved.</p>
         <p class="muted">
           <a href="/">Home</a>
+          &nbsp;•&nbsp;
+          <a href="/playbooks/">Playbooks</a>
+          &nbsp;•&nbsp;
+          <a href="/insights.html">Insights</a>
           &nbsp;•&nbsp;
           <a href="/privacy.html">Privacy</a>
           &nbsp;•&nbsp;
