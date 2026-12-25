@@ -3,17 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Why most teams lose the incident before it starts (Full breakdown) | SB Cyber Lab</title>
+    <title>Why teams lose the incident before it starts (Full breakdown) | SB Cyber Lab</title>
 
     <meta
       name="description"
-      content="Full breakdown: why teams lose incidents before they start—missing high-signal telemetry, containment before preservation, unclear ownership, and no decision discipline. A practical forensic readiness workflow for lean teams."
+      content="Full breakdown: why teams lose incidents before they start—missing high-signal telemetry, uncontrolled containment, unclear ownership, and no decision discipline. A practical forensic readiness workflow for lean teams."
     />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://sbcyberlab.com/insights/lose-before-start-full.html" />
 
     <meta property="og:site_name" content="SB Cyber Lab" />
-    <meta property="og:title" content="Why most teams lose the incident before it starts (Full breakdown)" />
+    <meta property="og:title" content="Why teams lose the incident before it starts (Full breakdown)" />
     <meta
       property="og:description"
       content="Forensic readiness is not a tool—it’s a workflow. Full breakdown of failure modes, telemetry priorities, and evidence-first execution in the first hour."
@@ -53,7 +53,6 @@
           <ul id="nav-menu" class="nav-menu">
             <li><a href="/insights.html">Insights</a></li>
             <li><a href="/playbooks/">Playbooks</a></li>
-            <li><a href="/#services">Services</a></li>
             <li><a href="/#about">About</a></li>
             <li><a class="btn btn-small" href="/#contact">Contact</a></li>
           </ul>
@@ -66,17 +65,18 @@
         <div class="container hero-inner">
           <div class="hero-copy">
             <p class="eyebrow">Insight • Full breakdown</p>
-            <h1>Why most teams lose the incident before it starts</h1>
+            <h1>Why teams lose the incident before it starts</h1>
+            <p class="muted">By Dr. Stacey Baror &nbsp;•&nbsp; Updated December 25, 2026</p>
 
             <p class="lead">
               <strong>Forensic readiness is not a tool—it’s a workflow.</strong>
-              Most incident failures are decided long before the alert—when evidence is missing, ownership is unclear,
+              Many incident failures begin long before the alert—when evidence is missing, ownership is unclear,
               and “fast fixes” erase the story you’ll need to prove what happened.
             </p>
 
             <div class="hero-cta">
-              <a class="btn" href="/insights/lose-before-start.html">Read the executive version</a>
-              <a class="btn btn-ghost" href="/playbooks/dfir-playbook.html">DFIR first 60 minutes</a>
+              <a class="btn" href="/insights/lose-before-start.html">Read the short version</a>
+              <a class="btn btn-ghost" href="/playbooks/dfir-playbook.html">First 60 minutes</a>
               <a class="btn btn-ghost" href="/playbooks/logging.html">Minimum viable logging</a>
             </div>
 
@@ -92,8 +92,8 @@
             <h2 class="card-title">At a glance</h2>
             <ul class="checklist">
               <li>Logs are not evidence unless they are usable under pressure.</li>
-              <li>Preservation must happen before disruptive containment.</li>
-              <li>Ownership + a decision log is the difference between control and chaos.</li>
+              <li>If damage is spreading, isolate now. Otherwise, preserve first, then contain.</li>
+              <li>Named owners and a decision log keep the response under control.</li>
               <li>High-signal telemetry beats “log everything.”</li>
             </ul>
             <p class="note">Built for leaders and lean teams.</p>
@@ -108,8 +108,8 @@
           <div class="section-head">
             <h2>The core idea</h2>
             <p>
-              You don’t “lose the incident” when the attacker wins a technical battle.
-              You lose it when you cannot reconstruct a trustworthy timeline and defend your decisions.
+              Stopping the attack is only half the job.
+              You also need a trustworthy timeline and decisions you can defend.
             </p>
           </div>
 
@@ -149,7 +149,7 @@
                 <li><strong>Volume last:</strong> add breadth only after you have clarity.</li>
               </ul>
               <p class="muted">
-                If your IR starts with “pull whatever logs we can find,” you’re already behind.
+                If your response starts with “pull whatever logs we can find,” you’re already behind.
               </p>
             </article>
 
@@ -157,35 +157,37 @@
               <p class="kicker">Failure mode</p>
               <h3>2) No high-signal telemetry when it matters</h3>
               <p class="muted">
-                The most valuable signals are frequently missing, incomplete, or inaccessible—especially in cloud/SaaS environments.
+                The most valuable signals can be missing, incomplete, or hard to reach, especially in cloud and software as a service (SaaS) systems.
                 High-signal telemetry is the difference between a timeline and a hypothesis.
               </p>
               <ul class="bullets">
-                <li><strong>Identity &amp; auth:</strong> sign-ins, MFA events, risky sign-ins, privilege changes</li>
+                <li><strong>Identity &amp; auth:</strong> sign-ins, multi-factor authentication (MFA) events, risky sign-ins, privilege changes</li>
                 <li><strong>Admin &amp; audit:</strong> role changes, policy changes, logging configuration changes</li>
-                <li><strong>Email:</strong> forwarding rules, OAuth grants, mailbox access/delegation</li>
-                <li><strong>Endpoint:</strong> EDR detections, suspicious process execution, persistence signals</li>
+                <li><strong>Email:</strong> forwarding rules, connected app permissions, mailbox access/delegation</li>
+                <li><strong>Endpoint:</strong> endpoint detection and response (EDR) alerts, suspicious processes, signs that an attacker is trying to stay in</li>
+                <li><strong>Internet-facing systems:</strong> VPN and remote access sign-ins, firewall changes, public server access</li>
               </ul>
               <p class="muted">
-                If you can’t prove what changed at the identity/admin layer, you’ll misread the incident.
+                If you can’t prove what changed at the identity/admin layer, you can misread the incident.
               </p>
             </article>
 
             <article class="insight-card">
               <p class="kicker">Failure mode</p>
-              <h3>3) Containment happens before preservation</h3>
+              <h3>3) Uncontrolled containment destroys evidence</h3>
               <p class="muted">
-                Fast containment feels productive—but unmanaged containment frequently erases evidence.
-                In the first hour, your job is to protect the story: evidence, timestamps, access, and decisions.
+                Containment is essential, and sometimes it cannot wait. The failure is making changes without a plan or a record,
+                which can erase evidence you will need later.
               </p>
               <ul class="bullets">
                 <li>Disable accounts before exporting identity/audit logs → lost context.</li>
                 <li>Revoke tokens/sessions before capturing session evidence → blind spots.</li>
+                <li>Power off or reboot by default → evidence in memory is lost.</li>
                 <li>Reimage endpoints before collecting artifacts → timeline breaks.</li>
-                <li>“Clean up” mail rules before recording them → intent becomes unverifiable.</li>
+                <li>“Clean up” mail rules before recording them → proof of what the attacker did is lost.</li>
               </ul>
               <p class="muted">
-                <strong>Rule:</strong> preserve first, then contain with intent—and document both.
+                <strong>Rule:</strong> if damage is spreading, such as active ransomware, disconnect affected systems from the network now. Otherwise, preserve first, then contain. Document both.
               </p>
             </article>
 
@@ -193,22 +195,26 @@
               <p class="kicker">Failure mode</p>
               <h3>4) No owner, no authority, no decision log</h3>
               <p class="muted">
-                When no one owns the incident, everyone does something—and the organization cannot explain its own actions later.
+                When no one owns the incident, people act separately, and the organization cannot explain its own actions later.
                 A decision log is a control system: it turns frantic activity into defensible execution.
               </p>
               <ul class="bullets">
-                <li><strong>Minimum command structure:</strong> Incident Lead + Ops Lead</li>
+                <li><strong>Minimum command structure:</strong> Incident Lead (also called the Incident Commander) + Ops Lead, each with a backup</li>
+                <li><strong>Evidence owner:</strong> one named person who preserves logs and keeps the timeline</li>
                 <li><strong>Decision log fields:</strong> time, action, approver, reason, expected impact</li>
-                <li><strong>Comms control:</strong> one internal channel + one executive update thread</li>
+                <li><strong>Comms control:</strong> one internal channel + one executive update thread, kept outside the affected systems</li>
               </ul>
+              <p class="muted">
+                <a class="link-strong" href="/insights/incident-ownership.html">Incident ownership: roles and a decision rights template →</a>
+              </p>
             </article>
 
             <article class="insight-card">
               <p class="kicker">Failure mode</p>
-              <h3>5) No rehearsal = chaos wins</h3>
+              <h3>5) No rehearsal</h3>
               <p class="muted">
                 Under pressure, people default to habit—not policy. If you haven’t rehearsed collection paths and roles,
-                your first hour becomes improvised—and improvisation damages evidence.
+                your first hour is improvised, and evidence is easier to damage.
               </p>
               <ul class="bullets">
                 <li>Run short tabletop drills (30–45 minutes) focused only on the first hour.</li>
@@ -220,7 +226,7 @@
 
           <div class="section-head compact">
             <h2>The workflow that prevents “lost incidents”</h2>
-            <p>Fast response is good. Fast response without evidence is expensive.</p>
+            <p>Act fast, and keep the evidence that shows what happened.</p>
           </div>
 
           <div class="insights-grid single">
@@ -228,11 +234,13 @@
               <p class="kicker">Workflow</p>
               <h3>Evidence-first execution</h3>
               <ul class="bullets">
+                <li><strong>Stop active damage:</strong> if it is spreading, isolate affected systems immediately and log it.</li>
                 <li><strong>Assign owners:</strong> Incident Lead + Ops Lead (minimum two).</li>
                 <li><strong>Start the decision log:</strong> keep it running from minute one.</li>
-                <li><strong>Export high-signal telemetry:</strong> identity, admin/audit, email, endpoint.</li>
+                <li><strong>Export high-signal telemetry:</strong> identity, admin/audit, email, endpoint, internet-facing systems.</li>
+                <li><strong>Record each item:</strong> its hash (such as SHA-256), who collected it, when, from where, and how. Keep originals read-only and work from copies.</li>
                 <li><strong>Contain with intent:</strong> isolate safely, revoke sessions/tokens, remove malicious rules—capture before change.</li>
-                <li><strong>Preserve artifacts:</strong> timestamps, hashes (where applicable), access trails, and evidence locations.</li>
+                <li><strong>Notify early:</strong> contact your lawyer and cyber insurer, because deadlines or approved-vendor rules may apply.</li>
               </ul>
               <p class="muted">
                 This is not bureaucracy. It is how you preserve truth under pressure.
@@ -250,19 +258,35 @@
               <p class="muted">
                 <a class="link-strong" href="/playbooks/logging.html">Minimum viable logging →</a>
                 <span aria-hidden="true"> • </span>
-                <a class="link-strong" href="/playbooks/dfir-playbook.html">DFIR first 60 minutes →</a>
+                <a class="link-strong" href="/playbooks/dfir-playbook.html">First 60 minutes →</a>
                 <span aria-hidden="true"> • </span>
-                <a class="link-strong" href="/#contact">Request implementation support →</a>
+                <a class="link-strong" href="/playbooks/forensic-readiness.html">Forensic readiness in SaaS systems →</a>
               </p>
               <p class="muted">
-                If your response starts with “let’s pull whatever logs we can find,” you’re already behind.
-                Build the workflow before the incident builds itself around you.
+                Build the workflow before you need it.
+              </p>
+            </article>
+          </div>
+
+          <div class="section-head compact">
+            <h2>Sources and scope</h2>
+          </div>
+
+          <div class="insights-grid single">
+            <article class="insight-card">
+              <ul class="bullets">
+                <li><a class="link-strong" href="https://www.cisa.gov/stopransomware/ive-been-hit-ransomware">CISA: Ransomware Response Checklist</a></li>
+                <li><a class="link-strong" href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations</a></li>
+              </ul>
+              <p class="muted">
+                The five failure modes are the author’s professional view, not survey findings. This is general educational information, not legal or professional
+                advice. See the <a class="link-strong" href="/terms.html">Terms</a>.
               </p>
             </article>
           </div>
 
           <div class="inline-actions">
-            <a class="btn btn-ghost btn-small" href="/insights/lose-before-start.html">Back to executive version</a>
+            <a class="btn btn-ghost btn-small" href="/insights/lose-before-start.html">Read the short version</a>
             <a class="btn btn-ghost btn-small" href="/insights.html">Back to insights</a>
             <a class="btn btn-ghost btn-small" href="#top">Back to top</a>
           </div>
@@ -272,7 +296,7 @@
 
     <footer class="footer">
       <div class="container footer-inner">
-        <p>© <span id="year"></span> SB Cyber Lab. All rights reserved.</p>
+        <p>© <span id="year"></span> SB Cyber Lab, part of <a class="link-strong" href="https://somelegroup.com/">Somele Group</a>. All rights reserved.</p>
         <p class="muted">
           <a href="/">Home</a>
           &nbsp;•&nbsp;
