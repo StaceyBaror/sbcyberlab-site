@@ -18,7 +18,7 @@
       property="og:description"
       content="A practical, step-by-step playbook to make investigations possible: reliable telemetry, evidence integrity, retention, and response workflows."
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="article" />
     <meta property="og:url" content="https://sbcyberlab.com/playbooks/forensic-readiness.html" />
     <meta property="og:image" content="https://sbcyberlab.com/assets/icon-512.png" />
 
@@ -47,7 +47,6 @@
           <ul id="nav-menu" class="nav-menu">
             <li><a href="/insights.html">Insights</a></li>
             <li><a href="/playbooks/">Playbooks</a></li>
-            <li><a href="/#services">Services</a></li>
             <li><a href="/#about">About</a></li>
             <li><a class="btn btn-small" href="/#contact">Contact</a></li>
           </ul>
@@ -61,13 +60,14 @@
           <div class="hero-copy">
             <p class="eyebrow">Playbook</p>
             <h1>Forensic readiness in SaaS systems</h1>
+            <p class="muted">By Dr. Stacey Baror &nbsp;•&nbsp; Updated December 25, 2026</p>
             <p class="lead">
-              If evidence is missing, inconsistent, or untrustworthy, investigations fail. This playbook gives you a practical baseline to collect, protect,
-              and use evidence under pressure.
+              If evidence is missing, inconsistent, or untrustworthy, investigations can fail. This playbook gives teams that rely on software as a
+              service (SaaS) a practical baseline to collect, protect, and use evidence under pressure.
             </p>
             <div class="hero-cta">
-              <a class="btn" href="/#contact">Request a readiness sprint</a>
-              <a class="btn btn-ghost" href="/playbooks/">Back to playbooks</a>
+              <a class="btn" href="/playbooks/">Browse playbooks</a>
+              <a class="btn btn-ghost" href="/playbooks/dfir-playbook.html">First 60 minutes</a>
             </div>
           </div>
 
@@ -76,9 +76,9 @@
             <ul class="checklist">
               <li>Who: Lean teams running SaaS / cloud apps.</li>
               <li>Outcome: Evidence you can trust.</li>
-              <li>Time: 1–3 days baseline, then iterate.</li>
+              <li>Start: Your most critical systems, then expand.</li>
             </ul>
-            <p class="note">Version 1.0 — baseline-first.</p>
+            <p class="note">Version 1.1 — baseline-first.</p>
           </div>
         </div>
       </section>
@@ -99,7 +99,8 @@
                 <li>Evidence-ready telemetry checklist (what to log, where, and why).</li>
                 <li>Time sync + integrity controls (timestamps you can defend).</li>
                 <li>Retention + access control rules (who can touch evidence).</li>
-                <li>Workflow: preserve first, then analyze (to avoid contamination).</li>
+                <li>Provider record: what each SaaS vendor logs, how long it keeps it, and how to get it.</li>
+                <li>Workflow: stop active damage, preserve evidence, then analyze a copy.</li>
               </ul>
             </article>
           </div>
@@ -115,7 +116,7 @@
               <ul class="bullets">
                 <li>Central log storage location (even if basic).</li>
                 <li>Defined owners for platform, identity, and incidents.</li>
-                <li>Time synchronization (NTP) across systems.</li>
+                <li>Time synchronization, such as Network Time Protocol (NTP), on the systems you control.</li>
               </ul>
             </article>
 
@@ -124,6 +125,7 @@
               <ul class="bullets">
                 <li>Separate “security log” access role.</li>
                 <li>Immutable storage or write-once pattern for key logs.</li>
+                <li>Lawyer and cyber insurer contacts, saved where you can reach them if email is down.</li>
                 <li>Documented incident severity levels + escalation path.</li>
               </ul>
             </article>
@@ -140,64 +142,115 @@
               <ul class="bullets">
                 <li>Write 5–10 investigation questions you must answer fast (e.g., “Who accessed what, when, from where?”).</li>
                 <li>Map questions to log sources: identity, endpoint, email, admin, application, cloud control plane.</li>
+                <li>
+                  For each SaaS provider, record which logs your plan includes, how long they are kept, how to export them, and how to request urgent help or
+                  preservation.
+                </li>
               </ul>
 
               <h3>Step 2 — Collect high-signal telemetry</h3>
               <ul class="bullets">
-                <li>Identity: sign-in, MFA, role changes, privileged actions.</li>
+                <li>Identity: sign-in, multi-factor authentication (MFA), role changes, privileged actions.</li>
                 <li>Endpoint: process + auth events for critical systems.</li>
                 <li>Email: mailbox rules, forwarding, suspicious login, admin changes.</li>
                 <li>Admin: configuration changes, API key creation, permission grants.</li>
+                <li>SaaS data activity: file access, sharing changes, bulk downloads, exports, and deletions.</li>
+                <li>Connected apps: new integrations and the permissions they receive.</li>
+                <li>Do not log passwords, access tokens, or full payment card numbers. Limit personal data to what you need.</li>
               </ul>
 
               <h3>Step 3 — Make timestamps defensible</h3>
               <ul class="bullets">
-                <li>Enforce NTP across all systems.</li>
-                <li>Store timezone consistently (UTC recommended) and keep source timezone metadata.</li>
+                <li>Enforce NTP on every system you control.</li>
+                <li>For SaaS logs, record the provider’s time format and any delay before events appear. You cannot control the provider’s clocks.</li>
+                <li>Store times consistently (UTC recommended) and keep the original timestamp and time zone.</li>
               </ul>
 
               <h3>Step 4 — Protect integrity + access</h3>
               <ul class="bullets">
                 <li>Restrict who can read and who can delete logs.</li>
                 <li>Enable audit logs for the logging platform itself.</li>
-                <li>Consider immutable storage for key evidence streams.</li>
+                <li>Send key logs to separate storage that a compromised admin account cannot change or delete. Use immutable storage where you can.</li>
+                <li>
+                  For every evidence export: calculate a hash (such as SHA-256), keep the original read-only, work from a copy, and record who collected it,
+                  when, from where, and how.
+                </li>
               </ul>
 
               <h3>Step 5 — Retention rules that match reality</h3>
               <ul class="bullets">
-                <li>Minimum baseline: 30–90 days searchable + longer archive if feasible.</li>
+                <li>Practical starting point: at least 90 days searchable and 12 months in total. Go longer where your risks or obligations require it.</li>
+                <li>Check each provider’s default. If it is shorter than your target, export the logs before they expire.</li>
+                <li>Confirm the periods against your contracts, insurance policy, and legal and privacy duties.</li>
+                <li>Have a way to pause deletion when an incident or legal dispute begins (a legal hold).</li>
                 <li>Define exceptions for high-value systems (identity/admin often deserve longer).</li>
               </ul>
 
-              <h3>Step 6 — Incident workflow: preserve first</h3>
+              <h3>Step 6 — Incident workflow: stop active damage, then preserve</h3>
               <ul class="bullets">
-                <li>Create an “evidence preservation” checklist to run before remediation.</li>
+                <li><strong>If damage is spreading, isolate affected systems now.</strong> Otherwise, preserve first, then contain.</li>
+                <li>Create an “evidence preservation” checklist to run before cleanup or rebuilding.</li>
                 <li>Separate containment actions from investigation activities where possible.</li>
                 <li>Log every action taken during incident response (who/what/when/why).</li>
+                <li>
+                  Use the <a class="link-strong" href="/playbooks/dfir-playbook.html">first 60 minutes playbook</a> when an incident starts.
+                </li>
+              </ul>
+
+              <h3>Step 7 — Prove that it works</h3>
+              <ul class="bullets">
+                <li>Pick one investigation question and answer it using only the logs you have.</li>
+                <li>Export the evidence, verify its hash, and time how long it takes.</li>
+                <li>Record every gap, give it an owner, and set a date to fix it.</li>
               </ul>
             </article>
           </div>
 
           <div class="section-head compact">
             <h2>Quick checklist</h2>
-            <p>Use this for monthly reviews.</p>
+            <p>Use this for regular reviews.</p>
           </div>
 
           <div class="insights-grid single">
             <article class="insight-card">
               <ul class="checklist">
-                <li>NTP is enforced across systems (time is trustworthy).</li>
+                <li>NTP is enforced on systems we control; SaaS time formats and delays are recorded.</li>
                 <li>Identity + admin logs are collected and centralized.</li>
+                <li>Each SaaS provider’s logs, retention, and export steps are recorded.</li>
                 <li>Logging platform has its own audit logs enabled.</li>
                 <li>Access is least-privilege; deletion is restricted.</li>
                 <li>Retention is defined and tested (not assumed).</li>
                 <li>Evidence preservation checklist exists and is used.</li>
-                <li>Tabletop run done at least quarterly.</li>
+                <li>A test export was completed and its hash verified.</li>
+                <li>Practice incident (tabletop exercise) completed on schedule and after major changes.</li>
               </ul>
 
               <p class="muted">
-                Need help implementing this in your stack?
-                <a class="link-strong" href="/#contact">Request a consultation</a>.
+                Not sure what to log first?
+                <a class="link-strong" href="/playbooks/logging.html">Minimum viable logging →</a>
+              </p>
+            </article>
+          </div>
+
+          <div class="section-head compact">
+            <h2>Sources and scope</h2>
+          </div>
+
+          <div class="insights-grid single">
+            <article class="insight-card">
+              <ul class="bullets">
+                <li>
+                  <a class="link-strong" href="https://www.cisa.gov/resources-tools/resources/best-practices-event-logging-and-threat-detection">CISA and partners: Best Practices for Event Logging and Threat Detection</a>
+                </li>
+                <li><a class="link-strong" href="https://www.iso.org/standard/44407.html">ISO/IEC 27043:2015: Incident investigation principles and processes</a></li>
+                <li>
+                  PCI DSS v4.0.1, requirement 10.5.1: the 12-month and three-month log retention rule for payment card environments, used here as a reference
+                  point.
+                </li>
+              </ul>
+              <p class="muted">
+                This is general educational information, not legal or professional advice, and following it does not certify compliance with any standard. See
+                the <a class="link-strong" href="/terms.html">Terms</a>.
               </p>
             </article>
           </div>
@@ -216,6 +269,10 @@
         <p>© <span id="year"></span> SB Cyber Lab. All rights reserved.</p>
         <p class="muted">
           <a href="/">Home</a>
+          &nbsp;•&nbsp;
+          <a href="/playbooks/">Playbooks</a>
+          &nbsp;•&nbsp;
+          <a href="/insights.html">Insights</a>
           &nbsp;•&nbsp;
           <a href="/privacy.html">Privacy</a>
           &nbsp;•&nbsp;
